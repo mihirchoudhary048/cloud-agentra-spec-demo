@@ -1,0 +1,45 @@
+{
+  "version": "0.1",
+  "name": "cloudops_demo",
+  "description": "Portable spec for simple OCI cloud-ops read-only flows, including recursive scans.",
+  "tools": [
+    { "name": "list_instances",      "type": "external", "interface": "python", "schema": { "compartment_id": "string", "region": "string" } },
+    { "name": "list_buckets",        "type": "external", "interface": "python", "schema": { "namespace": "string", "compartment_id": "string", "region": "string" } },
+    { "name": "list_instances_all",  "type": "external", "interface": "python", "schema": { "tenancy_ocid": "string", "region": "string" } },
+    { "name": "list_buckets_all",    "type": "external", "interface": "python", "schema": { "namespace": "string", "tenancy_ocid": "string", "region": "string" } }
+  ],
+  "flows": [
+    {
+      "id": "list_instances_flow",
+      "nodes": [
+        { "id": "fetch_instances", "kind": "tool_call", "tool": "list_instances", "args_from_state": ["compartment_id", "region"] }
+      ],
+      "entry": "fetch_instances",
+      "outputs": ["fetch_instances"]
+    },
+    {
+      "id": "list_buckets_flow",
+      "nodes": [
+        { "id": "fetch_buckets", "kind": "tool_call", "tool": "list_buckets", "args_from_state": ["namespace", "compartment_id", "region"] }
+      ],
+      "entry": "fetch_buckets",
+      "outputs": ["fetch_buckets"]
+    },
+    {
+      "id": "list_instances_all_flow",
+      "nodes": [
+        { "id": "fetch_instances_all", "kind": "tool_call", "tool": "list_instances_all", "args_from_state": ["tenancy_ocid", "region"] }
+      ],
+      "entry": "fetch_instances_all",
+      "outputs": ["fetch_instances_all"]
+    },
+    {
+      "id": "list_buckets_all_flow",
+      "nodes": [
+        { "id": "fetch_buckets_all", "kind": "tool_call", "tool": "list_buckets_all", "args_from_state": ["namespace", "tenancy_ocid", "region"] }
+      ],
+      "entry": "fetch_buckets_all",
+      "outputs": ["fetch_buckets_all"]
+    }
+  ]
+}

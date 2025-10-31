@@ -1,0 +1,8 @@
+﻿streamlit>=1.39
+pandas>=2.3
+numpy>=1.26
+oci>=2.133.0
+wayflowcore>=25.4.1
+pyagentspec>=25.4.1
+httpx>=0.28
+pydantic>=2.7

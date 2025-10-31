@@ -6,3 +6,5 @@ wayflowcore>=25.4.1
 pyagentspec>=25.4.1
 httpx>=0.28
 pydantic>=2.7
+langgraph==0.2.53
+langchain-core>=0.3.0
